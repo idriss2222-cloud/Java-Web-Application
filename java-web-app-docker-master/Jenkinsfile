@@ -1,0 +1,17 @@
+pipeline {
+    agent any
+    stages {
+        stage('Restore') { steps { sh 'dotnet restore' } }
+        stage('Build') { steps { sh 'dotnet build --no-restore' } }
+        stage('Test') { steps { sh 'dotnet test --no-build --no-restore' } }
+        stage('Build Docker Image') { steps { sh 'docker build -t dockerhandson/java-web-app .' } }
+        stage('Push Docker Image') {
+            steps {
+                withCredentials([string(credentialsId: 'Docker_Hub_Pwd', variable: 'Docker_Hub_Pwd')]) {
+                    sh 'docker login -u dockerhandson -p ${Docker_Hub_Pwd}'
+                }
+                sh 'docker push dockerhandson/java-web-app'
+            }
+        }
+    }
+}
