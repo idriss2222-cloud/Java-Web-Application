@@ -3,21 +3,40 @@
     ViewData["Title"] = Model.Title;
 }
 
-<div class="jumbotron">
+<div class="jumbotron text-center">
     <div class="container">
-        <h1>@Model.Title</h1>
-        <p>Hello @Model.Description</p>
-        <p><a class="btn btn-primary btn-lg" href="#" role="button">Learn more</a></p>
+        <h1>Welcome to .NET Web Application</h1>
+        <p class="lead">ASP.NET Core MVC Application</p>
+        <p>
+            <span class="badge bg-primary">.NET 8</span>
+            <span class="badge bg-success">Docker</span>
+            <span class="badge bg-dark">Jenkins CI/CD</span>
+        </p>
     </div>
 </div>
 
-<main class="container">
-    <div class="row">
-        <div class="col-md-8">
-            <h2>Welcome To Mithun Technologies, Marathahalli, Banglore.</h2>
-            <h3>Contact &#64; +91-8296242028 ,+91-9980923226</h3>
+<main class="container mt-4">
+    <div class="row text-center">
+        <div class="col-md-4">
+            <h3>ASP.NET Core</h3>
+            <p>Modern web application using .NET 8 MVC.</p>
+        </div>
+
+        <div class="col-md-4">
+            <h3>Docker</h3>
+            <p>Application packaged inside a Docker container.</p>
+        </div>
+
+        <div class="col-md-4">
+            <h3>Docker Swarm</h3>
+            <p>Application deployed with 2 running replicas.</p>
         </div>
     </div>
+
     <hr />
-    <footer><p>&copy; Mithun Technologies 2019</p></footer>
+
+    <footer class="text-center">
+        <p>DevOps Project - Jenkins + Docker + Docker Swarm</p>
+        <p>Deployment Status: Running</p>
+    </footer>
 </main>
